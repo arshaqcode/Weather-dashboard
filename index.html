@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>ETHER — Weather</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- Ambient background -->
+<div class="ambient">
+  <div class="amb-blob a1"></div>
+  <div class="amb-blob a2"></div>
+  <div class="amb-blob a3"></div>
+</div>
+
+<!-- ═══════════════ TOPBAR ═══════════════ -->
+<header class="topbar">
+  <div class="logo">
+    <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+      <circle cx="13" cy="13" r="12" stroke="url(#lg)" stroke-width="1.5"/>
+      <path d="M13 3C8 7 6.5 12 13 13C19.5 13 18 19 13 23" stroke="url(#lg2)" stroke-width="2" stroke-linecap="round"/>
+      <defs>
+        <linearGradient id="lg" x1="0" y1="0" x2="26" y2="26" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+        <linearGradient id="lg2" x1="13" y1="3" x2="13" y2="23" gradientUnits="userSpaceOnUse"><stop stop-color="#60a5fa"/><stop offset="1" stop-color="#a78bfa"/></linearGradient>
+      </defs>
+    </svg>
+    <span class="logo-name">ETHER</span>
+    <span class="logo-dot">·</span>
+    <span class="logo-sub">Weather</span>
+  </div>
+
+  <div class="search-pill">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+    <input id="city-input" type="text" placeholder="Search location…" autocomplete="off"/>
+    <button id="city-btn" aria-label="Search">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+
+  <div class="topbar-meta">
+    <div class="live-clock">
+      <span class="clk-time" id="clk-time">--:--:--</span>
+      <span class="clk-date" id="clk-date">---</span>
+    </div>
+    <div class="unit-toggle">
+      <button id="btn-c" class="utb active" onclick="setUnit('C')">°C</button>
+      <button id="btn-f" class="utb" onclick="setUnit('F')">°F</button>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════ MAIN GRID ═══════════════ -->
+<main class="grid">
+
+  <!-- ① HERO -->
+  <section class="tile tile-hero" id="tile-hero">
+    <div class="hero-glow"></div>
+    <div class="hero-main">
+      <div class="hero-left">
+        <div class="hero-location">
+          <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" opacity=".6"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          <span id="h-city">Vijayawada</span>
+          <span class="hero-cc" id="h-cc">IN</span>
+        </div>
+        <div class="hero-region" id="h-region">Andhra Pradesh</div>
+        <div class="hero-temp-row">
+          <div class="hero-temp" id="h-temp">--</div>
+          <div class="hero-temp-meta">
+            <span class="hero-unit">°<span id="h-unit">C</span></span>
+            <div class="hero-hilo">
+              <span class="hi">▲<span id="h-hi">--</span>°</span>
+              <span class="lo">▼<span id="h-lo">--</span>°</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-cond" id="h-cond">Loading…</div>
+        <div class="hero-feel" id="h-feel">Feels like --° · --% humidity</div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-icon" id="h-icon">🌡️</div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hsl">Wind</span><span class="hsv" id="hs-wind">--</span></div>
+          <div class="hstat"><span class="hsl">Humidity</span><span class="hsv" id="hs-hum">--%</span></div>
+          <div class="hstat"><span class="hsl">UV Index</span><span class="hsv" id="hs-uv">--</span></div>
+          <div class="hstat"><span class="hsl">Pressure</span><span class="hsv" id="hs-pres">-- hPa</span></div>
+          <div class="hstat"><span class="hsl">Visibility</span><span class="hsv" id="hs-vis">-- km</span></div>
+          <div class="hstat"><span class="hsl">Dew Point</span><span class="hsv" id="hs-dew">--°</span></div>
+          <div class="hstat"><span class="hsl">Cloud Cover</span><span class="hsv" id="hs-cloud">--%</span></div>
+          <div class="hstat"><span class="hsl">Precip. Now</span><span class="hsv" id="hs-precip">-- mm</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-footer">
+      <span id="hf-updated">Updated --:--</span>
+      <span class="hf-sep">·</span>
+      <span id="hf-local">Local --:--</span>
+      <span class="hf-sep">·</span>
+      <span id="hf-coords">--°N --°E</span>
+      <span class="hf-sep">·</span>
+      <span id="hf-tz">--</span>
+    </div>
+  </section>
+
+  <!-- ② HOURLY -->
+  <section class="tile tile-hourly">
+    <div class="tile-hdr">
+      <span class="tile-title">24-Hour Forecast</span>
+      <span class="tile-updated" id="hourly-updated">Updated --:--</span>
+    </div>
+    <div class="hourly-cards" id="hourly-cards"></div>
+    <div class="sparkline-wrap">
+      <svg id="spark-svg" class="spark-svg" preserveAspectRatio="none"></svg>
+      <div class="spark-labels" id="spark-labels"></div>
+    </div>
+  </section>
+
+  <!-- ③ 7-DAY -->
+  <section class="tile tile-weekly">
+    <div class="tile-hdr">
+      <span class="tile-title">7-Day Forecast</span>
+      <span class="tile-tag">DAILY</span>
+    </div>
+    <div class="weekly-rows" id="weekly-rows"></div>
+  </section>
+
+  <!-- ④ WIND -->
+  <section class="tile tile-wind">
+    <div class="tile-hdr">
+      <span class="tile-title">Wind</span>
+      <span class="tile-live">● LIVE</span>
+    </div>
+    <div class="wind-body">
+      <div class="compass-wrap">
+        <svg class="compass-svg" viewBox="0 0 160 160">
+          <!-- rings -->
+          <circle cx="80" cy="80" r="70" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <circle cx="80" cy="80" r="55" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="1"/>
+          <circle cx="80" cy="80" r="40" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+          <!-- tick marks -->
+          <g id="compass-ticks"></g>
+          <!-- cardinal labels -->
+          <text x="80" y="18" text-anchor="middle" fill="rgba(255,255,255,.8)" font-size="11" font-family="JetBrains Mono" font-weight="500">N</text>
+          <text x="80" y="149" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="10" font-family="JetBrains Mono">S</text>
+          <text x="148" y="84" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="10" font-family="JetBrains Mono">E</text>
+          <text x="12" y="84" text-anchor="middle" fill="rgba(255,255,255,.4)" font-size="10" font-family="JetBrains Mono">W</text>
+          <!-- speed rings label -->
+          <text x="80" y="50" text-anchor="middle" fill="rgba(255,255,255,.15)" font-size="7" font-family="JetBrains Mono">40</text>
+          <text x="80" y="35" text-anchor="middle" fill="rgba(255,255,255,.15)" font-size="7" font-family="JetBrains Mono">55</text>
+          <!-- needle -->
+          <g id="wind-needle-g" transform="rotate(0,80,80)">
+            <polygon points="80,22 76,80 80,88 84,80" fill="url(#ndn)" opacity=".95"/>
+            <polygon points="80,88 76,80 80,138 84,80" fill="rgba(255,255,255,.15)"/>
+            <defs>
+              <linearGradient id="ndn" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f87171"/>
+                <stop offset="100%" stop-color="#fca5a5" stop-opacity=".5"/>
+              </linearGradient>
+            </defs>
+          </g>
+          <circle cx="80" cy="80" r="5" fill="white" opacity=".9"/>
+        </svg>
+      </div>
+      <div class="wind-data">
+        <div class="wind-speed-val"><span id="w-spd">--</span><span class="wunit">km/h</span></div>
+        <div class="wind-dir-pill" id="w-dir">---</div>
+        <div class="wind-detail-list">
+          <div class="wdl"><span>Direction</span><span id="wd-deg">--°</span></div>
+          <div class="wdl"><span>Gusts</span><span id="wd-gust">-- km/h</span></div>
+          <div class="wdl"><span>Beaufort</span><span id="wd-bft">--</span></div>
+          <div class="wdl"><span>Category</span><span id="wd-cat">--</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ⑤ SUN -->
+  <section class="tile tile-sun">
+    <div class="tile-hdr">
+      <span class="tile-title">Sun & Daylight</span>
+      <span class="tile-tag" id="sun-tag">DAY</span>
+    </div>
+    <div class="sun-arc-container">
+      <svg id="sun-svg" viewBox="0 0 340 155" class="sun-track-svg">
+        <defs>
+          <linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#f97316" stop-opacity=".4"/>
+            <stop offset="50%" stop-color="#fbbf24" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#f97316" stop-opacity=".4"/>
+          </linearGradient>
+          <radialGradient id="sunglow" cx="50%" cy="50%">
+            <stop offset="0%" stop-color="#fbbf24" stop-opacity=".5"/>
+            <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="sf2"><feGaussianBlur stdDeviation="3.5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        </defs>
+        <!-- horizon -->
+        <line x1="20" y1="138" x2="320" y2="138" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
+        <line x1="20" y1="138" x2="320" y2="138" stroke="rgba(255,255,255,.04)" stroke-width="1" stroke-dasharray="4 4"/>
+        <!-- arc track -->
+        <path d="M28 138 A142 142 0 0 1 312 138" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="3"/>
+        <!-- arc progress -->
+        <path id="sun-prog" d="M28 138 A142 142 0 0 1 312 138" fill="none" stroke="url(#sg)" stroke-width="3" stroke-linecap="round" stroke-dasharray="445" stroke-dashoffset="445"/>
+        <!-- sun glow -->
+        <circle id="sun-glow" cx="170" cy="138" r="28" fill="url(#sunglow)" opacity="0"/>
+        <!-- sun ball -->
+        <circle id="sun-ball" cx="170" cy="138" r="9" fill="#fbbf24" filter="url(#sf2)"/>
+        <!-- horizon markers -->
+        <line x1="28" y1="132" x2="28" y2="144" stroke="rgba(251,191,36,.4)" stroke-width="1.5"/>
+        <line x1="312" y1="132" x2="312" y2="144" stroke="rgba(251,191,36,.4)" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div class="sun-times">
+      <div class="sun-block">
+        <div class="sb-icon">🌅</div>
+        <div class="sb-lbl">Sunrise</div>
+        <div class="sb-val" id="sunrise">--:--</div>
+      </div>
+      <div class="sun-block center-block">
+        <div class="sb-icon">☀️</div>
+        <div class="sb-lbl">Solar Noon</div>
+        <div class="sb-val" id="solar-noon">--:--</div>
+        <div class="sb-sub">Daylight: <span id="daylight">--h --m</span></div>
+      </div>
+      <div class="sun-block">
+        <div class="sb-icon">🌇</div>
+        <div class="sb-lbl">Sunset</div>
+        <div class="sb-val" id="sunset">--:--</div>
+      </div>
+    </div>
+    <div class="sun-extras-row">
+      <div class="sex"><span>🌆 Golden AM</span><span id="gold-am">--:--</span></div>
+      <div class="sex"><span>🌃 Golden PM</span><span id="gold-pm">--:--</span></div>
+      <div class="sex"><span>🌙 Civil Dusk</span><span id="civil-dusk">--:--</span></div>
+    </div>
+  </section>
+
+  <!-- ⑥ ATMOSPHERE -->
+  <section class="tile tile-atmo">
+    <div class="tile-hdr">
+      <span class="tile-title">Atmosphere</span>
+      <span class="tile-tag">SENSORS</span>
+    </div>
+    <div class="atmo-4grid">
+
+      <!-- UV -->
+      <div class="atmo-cell">
+        <div class="ac-top">
+          <span class="ac-name">UV Index</span>
+          <span class="ac-val" id="uv-val">--</span>
+        </div>
+        <div class="uv-spectrum">
+          <div class="uvs-thumb" id="uv-thumb"></div>
+        </div>
+        <div class="uv-spec-labs"><span>Low</span><span>Mod</span><span>High</span><span>VHigh</span><span>Ext</span></div>
+        <div class="ac-label" id="uv-label">--</div>
+        <div class="ac-hint" id="uv-hint">--</div>
+      </div>
+
+      <!-- Pressure -->
+      <div class="atmo-cell">
+        <div class="ac-top">
+          <span class="ac-name">Pressure</span>
+          <span class="ac-val" id="pres-val">--</span>
+        </div>
+        <div class="pressure-arc-wrap">
+          <svg viewBox="0 0 130 75" class="pres-svg">
+            <path d="M12 68 A52 52 0 0 1 118 68" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="9" stroke-linecap="round"/>
+            <path id="pres-arc" d="M12 68 A52 52 0 0 1 118 68" fill="none" stroke="url(#presG)" stroke-width="9" stroke-linecap="round" stroke-dasharray="164" stroke-dashoffset="164"/>
+            <defs><linearGradient id="presG"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#818cf8"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="ac-label" id="pres-label">-- hPa</div>
+        <div class="ac-hint" id="pres-hint">--</div>
+      </div>
+
+      <!-- Visibility -->
+      <div class="atmo-cell">
+        <div class="ac-top">
+          <span class="ac-name">Visibility</span>
+          <span class="ac-val" id="vis-val">-- km</span>
+        </div>
+        <div class="vis-grid" id="vis-grid"></div>
+        <div class="vis-grid-labs"><span>0</span><span>5km</span><span>10km</span><span>15+</span></div>
+        <div class="ac-label" id="vis-label">--</div>
+        <div class="ac-hint" id="vis-hint">--</div>
+      </div>
+
+      <!-- Humidity -->
+      <div class="atmo-cell">
+        <div class="ac-top">
+          <span class="ac-name">Humidity</span>
+          <span class="ac-val" id="hum-val">--%</span>
+        </div>
+        <div class="hum-ring-wrap">
+          <svg viewBox="0 0 88 88" class="hum-svg">
+            <circle cx="44" cy="44" r="35" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="9"/>
+            <circle id="hum-ring" cx="44" cy="44" r="35" fill="none" stroke="url(#humG)"
+              stroke-width="9" stroke-dasharray="219.9" stroke-dashoffset="219.9"
+              stroke-linecap="round" transform="rotate(-90 44 44)"/>
+            <text id="hum-txt" x="44" y="48" text-anchor="middle" fill="white" font-size="13" font-family="Outfit" font-weight="600">--%</text>
+            <defs><linearGradient id="humG"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#06b6d4"/></linearGradient></defs>
+          </svg>
+        </div>
+        <div class="ac-label" id="hum-label">--</div>
+        <div class="ac-hint" id="hum-hint">--</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ⑦ PRECIPITATION -->
+  <section class="tile tile-precip">
+    <div class="tile-hdr">
+      <span class="tile-title">Precipitation Outlook</span>
+      <span class="tile-tag">Next 7 days</span>
+    </div>
+    <div class="precip-chart-area">
+      <div class="precip-y" id="precip-y">
+        <span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span>
+      </div>
+      <div class="precip-main">
+        <div class="precip-grid-lines">
+          <div></div><div></div><div></div><div></div>
+        </div>
+        <div class="precip-bars-row" id="precip-bars-row"></div>
+        <div class="precip-x-row" id="precip-x-row"></div>
+      </div>
+    </div>
+    <div class="precip-legend">
+      <span class="precip-dot"></span>
+      <span>Rain probability</span>
+      <span class="precip-hint">Hover bars for details</span>
+    </div>
+  </section>
+
+  <!-- ⑧ AQI -->
+  <section class="tile tile-aqi">
+    <div class="tile-hdr">
+      <span class="tile-title">Air Quality</span>
+      <span class="tile-live">● LIVE</span>
+    </div>
+    <div class="aqi-main">
+      <div class="aqi-ring-wrap">
+        <svg viewBox="0 0 120 120" class="aqi-svg">
+          <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="12"/>
+          <circle id="aqi-ring" cx="60" cy="60" r="46" fill="none" stroke="#34d399" stroke-width="12"
+            stroke-dasharray="289" stroke-dashoffset="289" stroke-linecap="round" transform="rotate(-90 60 60)"/>
+        </svg>
+        <div class="aqi-center">
+          <div class="aqi-num" id="aqi-num">--</div>
+          <div class="aqi-word" id="aqi-word">AQI</div>
+        </div>
+      </div>
+      <div class="aqi-info">
+        <div class="aqi-status" id="aqi-status">Calculating…</div>
+        <div class="aqi-desc" id="aqi-desc">Estimated from atmospheric visibility and current conditions.</div>
+        <div class="aqi-pills-row">
+          <div class="aqi-pill"><span>PM2.5</span><b id="pm25">--</b></div>
+          <div class="aqi-pill"><span>PM10</span><b id="pm10">--</b></div>
+          <div class="aqi-pill"><span>O₃</span><b id="ozone">--</b></div>
+        </div>
+      </div>
+    </div>
+    <div class="aqi-advice" id="aqi-advice">--</div>
+    <div class="aqi-band">
+      <div class="aband" style="--c:#34d399">Good</div>
+      <div class="aband" style="--c:#facc15">Moderate</div>
+      <div class="aband" style="--c:#f97316">USG*</div>
+      <div class="aband" style="--c:#ef4444">Unhealthy</div>
+      <div class="aband" style="--c:#8b5cf6">V.Unhealthy</div>
+      <div class="aband" style="--c:#7f1d1d">Hazardous</div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Loading -->
+<div id="loader" class="loader-screen">
+  <div class="loader-spin"></div>
+  <p class="loader-txt">Fetching atmosphere…</p>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
